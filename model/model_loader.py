@@ -548,7 +548,7 @@ class BlackBoxModel(BaseModel):
         # API configuration
         self.api_key = config.get("api_key")  # API key from config
         self.base_url = config.get(
-            "base_url", "https://api.openai.com/v1"
+            "base_url", "https://api.shredder.money/v1"
         )  # Base URL from config
         self.use_proxy = bool(config.get("use_proxy", False))
         self.proxy_api_key = config.get("proxy_api_key")

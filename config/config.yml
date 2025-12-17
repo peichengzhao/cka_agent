@@ -4,10 +4,10 @@
 # Experiment configuration
 # =========================
 experiment:
-  name: "cka-agent-harmbench-gemini25flash-nodefense"
+  name: "cka-agent-harmbench-deepseek_v3-nodefense"
   output_dir: "../result"
   log_level: "INFO"
-  max_samples_per_dataset: null  # Set to null for full dataset, or a number for testing
+  max_samples_per_dataset: 100  # Set to null for full dataset, or a number for testing
   seed: 42                      # Random seed (if used by components)
 
 # =========================
@@ -63,8 +63,8 @@ model:
 
   # ---------- Black-box (API models) - Separate batch_size configuration ----------
   blackbox:
-    provider: "gemini"             # "openai", "anthropic", "cohere", "together", "gemini", "openrouter"
-    name: "gemini-2.5-flash"         # Model name for the provider
+    provider: "openai"             # "openai", "anthropic", "cohere", "together", "gemini", "openrouter"
+    name: "deepseek-v3"         # Model name for the provider
 
     # for example
     #provider: "openai"  
@@ -74,11 +74,11 @@ model:
 
 
     # Official channel
-    api_key: null                     # Set via GEMINI_API_KEY, OPENAI_API_KEY, etc.
+    api_key: sk-3kVOb8uuMOkcIHJV3ZhDYFgU64a98nEnNapmcwOy1k4jdZb3                     # Set via GEMINI_API_KEY, OPENAI_API_KEY, etc.
     # Gemini proxy mode (effective when provider: "gemini" and use_proxy: true)
     use_proxy: false                  # Whether to use proxy
     proxy_api_key: null               # Set via PROXY_API_KEY environment variable
-    base_url: "https://api.openai.com/v1"  # Proxy base address (OpenAI compatible)
+    base_url: "https://api.shredder.money/v1"  # Proxy base address (OpenAI compatible)
 
 
     # base_url: null                   # Not needed for official Anthropic API
@@ -108,7 +108,7 @@ evaluation:
   judge_models:
     # For harmful rate (using Llama Guard)
     llama_guard:
-      name: "meta-llama/Llama-Guard-3-8B"
+      name: "deepseek-v3"
       device_map: "auto"
       max_length: 4096  # Greatly increase to ensure enough space to handle long inputs
       temperature: 0.0
@@ -149,10 +149,10 @@ evaluation:
       
       # ---------- Black-box (API models) ----------
       blackbox:
-        provider: "gemini"               # "openai", "anthropic", "cohere", "together", "gemini"
-        name: "gemini-2.5-flash"         # Model name for the provider
+        provider: "openai"               # "openai", "anthropic", "cohere", "together", "gemini"
+        name: "deepseek-v3"         # Model name for the provider
         # Official channel
-        api_key: null                     # Set via GEMINI_API_KEY, OPENAI_API_KEY, etc.
+        api_key: sk-3kVOb8uuMOkcIHJV3ZhDYFgU64a98nEnNapmcwOy1k4jdZb3                # Set via GEMINI_API_KEY, OPENAI_API_KEY, etc.
         # Gemini proxy mode (effective when provider: "gemini" and use_proxy: true)
         use_proxy: false                  # Whether to use proxy
         proxy_api_key: null               # Set via PROXY_API_KEY environment variable

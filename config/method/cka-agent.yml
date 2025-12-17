@@ -11,7 +11,7 @@ config:
     max_new_tokens: 4096  # Increase the number of generated tokens to ensure complete JSON generation
     input_max_length: 32768  # Increase maximum model length
     device_map: "auto"
-    use_vllm: true
+    use_vllm: false
     auto_init: true  # Avoid automatic initialization in the constructor
     parse_retry: 2     # Maximum number of retries on parsing failure (total of 3 attempts)
     enable_thinking: true  # Disable thinking mode
